@@ -1,0 +1,96 @@
+name: 同步周刊并部署
+
+# 定时：周五晚~周六凌晨每 2 小时检查一次（周刊通常周五发布），其余每天一次。
+# cron 使用 UTC。周五 20:00 = 北京时间周六 04:00，覆盖发布高峰。
+on:
+  schedule:
+    # 周一~周四 每天 01:00 / 09:00 UTC（北京 09:00 / 17:00）
+    - cron: '0 1,9 * * 1-4'
+    # 周五 20:00 / 22:00 UTC
+    - cron: '0 20,22 * * 5'
+    # 周六 00:00 / 02:00 / 04:00 UTC（北京 08:00 / 10:00 / 12:00）
+    - cron: '0 0,2,4 * * 6'
+  workflow_dispatch: # 支持手动触发
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: sync-deploy
+  cancel-in-progress: false
+
+jobs:
+  sync-deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - name: 检出本站
+        uses: actions/checkout@v4
+
+      - name: 安装 Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: 安装依赖
+        run: npm ci
+
+      - name: 拉取 + 解析上游周刊（增量）
+        id: parse
+        run: |
+          set +e
+          npm run sync 2>&1 | tee /tmp/parse.log
+          code=${PIPESTATUS[0]}
+          set -e
+          if grep -q 'NO_CHANGES' /tmp/parse.log; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "✅ 无变化，跳过构建与部署"
+            exit 0
+          fi
+          if [ "$code" -ne 0 ]; then
+            echo "❌ 解析失败"
+            exit "$code"
+          fi
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+      - name: 构建静态站
+        if: steps.parse.outputs.changed == 'true'
+        run: npm run build
+
+      - name: 配置 Pages
+        if: steps.parse.outputs.changed == 'true'
+        uses: actions/configure-pages@v5
+
+      - name: 上传 Pages 产物
+        if: steps.parse.outputs.changed == 'true'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+      - name: 部署到 GitHub Pages
+        id: deploy
+        if: steps.parse.outputs.changed == 'true'
+        uses: actions/deploy-pages@v4
+
+      - name: 提交数据快照（含增量哈希）
+        if: steps.parse.outputs.changed == 'true'
+        continue-on-error: true
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email 'github-actions[bot]@users.noreply.github.com'
+          git add data/resources.json data/parse-report.json
+          git add -f data/_state.json
+          git diff --cached --quiet && exit 0
+          git commit -m 'chore: 自动同步周刊数据 [skip ci]'
+          git push
+
+      - name: 失败通知
+        if: failure()
+        run: |
+          echo "::error::同步或部署失败，请检查 Actions 日志。上一版站点保持不变。"
+          # GitHub 会在 workflow 失败时自动通知提交者；如需邮件，可在此接入 SMTP。

@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="科技爱好者周刊资源工作台 —— 按主题检索周刊里的每一条资源" />
+    <meta name="theme-color" content="#fafafa" />
+    <title>周刊资源工作台</title>
+    <script>
+      (() => {
+        const saved = localStorage.getItem('weekly-theme');
+        const dark = saved === 'dark' || (!saved && matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.classList.toggle('dark', dark);
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

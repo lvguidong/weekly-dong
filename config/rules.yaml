@@ -1,0 +1,43 @@
+# 关键词 → 标签（多选）。命中标题/摘要/域名时打标签。
+# 用法：tags: [关键词列表]；category: 可选，命中时覆盖栏目映射的主分类。
+rules:
+  - tag: Rust
+    keywords: [Rust, rust-lang, cargo]
+  - tag: Go
+    keywords: [Golang, "Go 语言", golang.org]
+  - tag: Python
+    keywords: [Python, python.org, pip, PyPI]
+  - tag: JavaScript
+    keywords: [JavaScript, TypeScript, Node.js, npm, Vite, React, Vue, Svelte]
+  - tag: Docker
+    keywords: [Docker, Kubernetes, K8s, containerd]
+  - tag: 数据库
+    keywords: [PostgreSQL, MySQL, SQLite, Redis, MongoDB, ClickHouse, database]
+  - tag: Linux
+    keywords: [Linux, Ubuntu, Debian, Arch Linux, kernel, 内核]
+  - tag: 区块链
+    keywords: [区块链, 加密货币, Bitcoin, Ethereum, Web3, 以太坊]
+  - tag: LLM
+    keywords: [LLM, 大模型, GPT, Claude, Gemini, OpenAI, Anthropic, 通义, 文心, 智谱, 月之暗面, DeepSeek, 深度学习, 神经网络]
+  - tag: AI 编程
+    keywords: [AI 编程, Copilot, Cursor, Claude Code, vibe coding, 代码生成, AI 写代码]
+  - tag: 设计
+    keywords: [设计, Design, Figma, 字体, 配色]
+  - tag: 效率
+    keywords: [效率, productivity, 笔记, 待办, Notion, Obsidian]
+  - tag: 安全
+    keywords: [安全, Security, 漏洞, 加密, 隐私, vulnerability]
+  - tag: 硬件
+    keywords: [硬件, Raspberry Pi, 树莓派, Arduino, 芯片, CPU, GPU, 嵌入式]
+  - tag: 开源
+    keywords: [开源, open source, GitLab, GitHub 上的]
+  - tag: 浏览器
+    keywords: [浏览器, Chrome, Firefox, Safari, WebGPU, WebAssembly]
+  - tag: 命令行
+    keywords: [命令行, CLI, terminal, shell, bash, zsh]
+  - tag: 游戏
+    keywords: [游戏, Game, Steam, 像素]
+  - tag: 音视频
+    keywords: [视频, 音频, 音乐, YouTube, 播客, podcast, FFmpeg]
+  - tag: 算法
+    keywords: [算法, algorithm, 机器学习, 编译原理]

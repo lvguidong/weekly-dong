@@ -1,0 +1,6 @@
+node_modules/
+dist/
+# 增量哈希状态：本地不提交；Actions 会用 git add -f 强制持久化到仓库
+data/_state.json
+*.log
+.DS_Store

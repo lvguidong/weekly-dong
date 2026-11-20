@@ -1,0 +1,64 @@
+# 主分类（单选）与周刊栏目映射。改这里不需要改代码。
+categories:
+  - id: tools
+    name: 工具 / 软件
+    emoji: 🛠
+    color: "#e8912d"
+  - id: ai
+    name: AI
+    emoji: 🤖
+    color: "#8b5cf6"
+  - id: dev
+    name: 开发 / 编程
+    emoji: 💻
+    color: "#3b82f6"
+  - id: article
+    name: 文章 / 观点
+    emoji: 📰
+    color: "#0ea5e9"
+  - id: book
+    name: 书籍 / 文摘
+    emoji: 📚
+    color: "#14b8a6"
+  - id: media
+    name: 影音 / 图片 / 视觉
+    emoji: 🎬
+    color: "#f43f5e"
+  - id: industry
+    name: 科技动态 / 行业
+    emoji: 🌐
+    color: "#22c55e"
+  - id: other
+    name: 其他
+    emoji: 🧩
+    color: "#94a3b8"
+
+# 周刊原栏目 → 主分类。栏目映射优先、最准。
+sectionMap:
+  工具: tools
+  软件: tools
+  AI 相关: ai
+  AI: ai
+  文章: article
+  教程: dev
+  资源: other
+  科技动态: industry
+  新闻: industry
+  资讯: industry
+  新奇: industry
+  文摘: book
+  言论: book
+  图片: media
+  本周金句: book
+
+# 这些栏目不产出资源条目（封面、广告、往期回顾、订阅信息等）
+ignoreSections:
+  - 封面图
+  - 刊首语
+  - 本周话题
+  - 订阅
+  - 欢迎订阅
+  - 回顾
+  - 往年回顾
+  - 历史上的本周
+  - 活动
