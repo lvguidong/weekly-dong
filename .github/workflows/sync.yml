@@ -11,6 +11,8 @@ on:
     # 周六 00:00 / 02:00 / 04:00 UTC（北京 08:00 / 10:00 / 12:00）
     - cron: '0 0,2,4 * * 6'
   workflow_dispatch: # 支持手动触发
+  repository_dispatch: # 供首次建仓后通过 API 触发同步/部署
+    types: [bootstrap, sync]
 
 permissions:
   contents: write
