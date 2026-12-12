@@ -1,16 +1,9 @@
 {
-  "generatedAt": "2026-12-09T12:19:39.520Z",
-  "totalIssues": 422,
+  "generatedAt": "2026-12-12T10:21:12.827Z",
+  "totalIssues": 423,
   "parsedIssues": 1,
-  "totalResources": 24,
-  "failedResources": [
-    {
-      "issue": 422,
-      "section": "Anthropic 员工怎么看待 AI",
-      "reason": "序号条目未找到有效链接",
-      "raw": "15"
-    }
-  ],
+  "totalResources": 26,
+  "failedResources": [],
   "emptyIssues": [],
   "warnings": []
 }
