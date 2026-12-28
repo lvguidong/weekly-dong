@@ -1,9 +1,16 @@
 {
-  "generatedAt": "2026-12-25T23:36:43.457Z",
+  "generatedAt": "2026-12-28T07:42:13.752Z",
   "totalIssues": 425,
   "parsedIssues": 1,
-  "totalResources": 27,
-  "failedResources": [],
+  "totalResources": 47,
+  "failedResources": [
+    {
+      "issue": 29,
+      "section": "新闻",
+      "reason": "序号条目未找到有效链接",
+      "raw": "10"
+    }
+  ],
   "emptyIssues": [],
   "warnings": []
 }
